@@ -10,8 +10,11 @@
 #   WENMAR_DESKTOP_MANIFEST  the desktop updater's manifest, which names the newest version and
 #                            its Windows package (default: desktop/latest.json in that repository)
 #   WENMAR_DESKTOP_VISIBLE   set to run the installer with its own window instead of silently
-# The download must carry a valid Authenticode signature (Get-AuthenticodeSignature 'Valid':
-# the same check the release makes before publishing it) or nothing runs. A pass in
+# The download must carry the Authenticode signature the release checks before publishing it,
+# or nothing runs: one by Wenmar's own certificate, whose thumbprint is pinned below
+# (scripts/windows-signing-cert.sh writes the line), or one Windows trusts
+# (Get-AuthenticodeSignature 'Valid'). Windows does not trust the own certificate, so that
+# signature reads 'UnknownError'; a changed file reads 'HashMismatch' and is refused. A pass in
 # SmartScreen is the one thing this cannot avoid: the Store would, and Windows ships from
 # GitHub instead.
 # Source of truth: dist/github-releases-repo/ in the private wenmar repository.
@@ -22,6 +25,8 @@ $DownloadUrl = if ($env:WENMAR_DOWNLOAD_URL) { $env:WENMAR_DOWNLOAD_URL.TrimEnd(
 $ManifestUrl = if ($env:WENMAR_DESKTOP_MANIFEST) { $env:WENMAR_DESKTOP_MANIFEST } else { 'https://raw.githubusercontent.com/wenmar-pro/wenmar/main/desktop/latest.json' }
 $Asset = 'wenmar-desktop-x86_64-windows-setup.exe'
 $Platform = 'windows-x86_64'
+# Wenmar's own Windows signing certificate (scripts/windows-signing.thumbprint).
+$PinnedThumbprints = @('56CF6A3E47BBC5A32E3DF7719604D199679E8C96')
 
 if (-not [Environment]::Is64BitOperatingSystem) { throw 'Wenmar Pro needs 64-bit Windows' }
 
@@ -53,8 +58,11 @@ try {
     Invoke-WebRequest -Uri $Url -OutFile $installer -UseBasicParsing
 
     $signature = Get-AuthenticodeSignature -FilePath $installer
-    if ($signature.Status -ne 'Valid') {
-        throw "the installer is not signed by a trusted publisher (Get-AuthenticodeSignature: $($signature.Status)); nothing was installed"
+    $thumbprint = if ($signature.SignerCertificate) { $signature.SignerCertificate.Thumbprint.ToUpperInvariant() } else { '' }
+    $ownStatus = ($signature.Status -eq 'Valid') -or ($signature.Status -eq 'UnknownError')
+    $pinned = $thumbprint -and ($PinnedThumbprints -contains $thumbprint) -and $ownStatus
+    if ((-not $pinned) -and ($signature.Status -ne 'Valid')) {
+        throw "the installer is not signed by Wenmar Pro or a trusted publisher (Get-AuthenticodeSignature: $($signature.Status)); nothing was installed"
     }
     Write-Host "Verified the signature of $($signature.SignerCertificate.Subject)"
 
