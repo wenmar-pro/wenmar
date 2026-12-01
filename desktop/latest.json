@@ -1,12 +1,17 @@
 {
-  "version": "0.4.3",
-  "pub_date": "2026-11-26T02:44:33Z",
-  "notes": "Wenmar Pro 0.4.3",
+  "version": "0.4.5",
+  "pub_date": "2026-12-01T23:49:15Z",
+  "notes": "Wenmar Pro 0.4.5",
   "platforms": {
+    "macos-aarch64": {
+      "format": "app",
+      "url": "https://github.com/wenmar-pro/wenmar/releases/download/desktop-v0.4.5/wenmar-desktop-aarch64-apple-darwin.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIGNhcmdvLXBhY2thZ2VyIHNlY3JldCBrZXkKUlVSMVpEYmc5c3lBUUp4WlJQR3JVODBPUkp3MitmNUFJUU9MM3JLZ2RMR3pVeEFITlZjQnJ4aVpEZlZsQ2N5N2VqQzNtc2xXQjlMYTAwTnllS1ZOZFVmeURtbS9mVnpUSlFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTY4ODQyCWZpbGU6V2VubWFyIFByby5hcHAudGFyLmd6CnhPdnM5M2h1ZjZxTGYxZ1M2eFM5QkRta0JMdDFTV2RoZkc3Q2c4bXFuNFVZelRvdC9yNGdtamVSNFNpODdoV0pETTdWZk9vVTBjY2JKc2tWRHdKWkJ3PT0K"
+    },
     "linux-x86_64": {
       "format": "appimage",
-      "url": "https://github.com/wenmar-pro/wenmar/releases/download/desktop-v0.4.3/wenmar-desktop-x86_64-linux.AppImage",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIGNhcmdvLXBhY2thZ2VyIHNlY3JldCBrZXkKUlVSMVpEYmc5c3lBUUpVenRicG15UHBBbm0weUtUdkNFamhxZVZPLzZSKzhvdHJvVGFlNXZ4NFduZHdudGplVTZKdUtaL1BWTENtUEoxVTJUcGFqVzlhL05LMUlWdEVzUFFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjYxMDcxCWZpbGU6d2VubWFyLWRlc2t0b3BfMC40LjNfeDg2XzY0LkFwcEltYWdlCnZ3SWRnN2Fkb3RSaFJSUG05S0o0RXZRWDFLV1hEc1pxQkdqQ1IrNHhRUm94bjFTeXM0RkdyellwRHpUMFJUMSsxeVJlVG1kLzU4dFNpbUNEVitOZEFBPT0K"
+      "url": "https://github.com/wenmar-pro/wenmar/releases/download/desktop-v0.4.5/wenmar-desktop-x86_64-linux.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIGNhcmdvLXBhY2thZ2VyIHNlY3JldCBrZXkKUlVSMVpEYmc5c3lBUUJ2Ky9jWmJBRURZd1ZncXlGd1Q1VFBWOXAzSk9tWC9tcXBJMmhHUlJYenlDc05sWW1EMHUzYXpqM1lWRDdrclFMNkpCTlJ1WS8xMG1uVnVJU09OR3c0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTY4OTUzCWZpbGU6d2VubWFyLWRlc2t0b3BfMC40LjVfeDg2XzY0LkFwcEltYWdlCkYvYW9YTHNUS0hzL1psYlc0aXNvYnh1d3k0YjR2bktsdUtKS3NZb2VibXAwUzlXeVAzWGpIVGVOcjVHaEtkQkJSSTZOdmErU1BXMDVWMTVPRjlKa0RnPT0K"
     }
   }
 }
