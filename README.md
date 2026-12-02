@@ -40,7 +40,7 @@ wenmar tui
 Both install scripts download from this repository's
 [releases](https://github.com/wenmar-pro/wenmar/releases) and refuse to install
 unless the file matches the release's `SHA256SUMS`. Read them first if you like:
-[install.sh](install.sh), [install.ps1](install.ps1).
+[install.sh](install.sh), [install.ps1](install.ps1). [install-desktop.sh](install-desktop.sh) installs the Mac desktop app.
 
 Options (environment variables):
 
