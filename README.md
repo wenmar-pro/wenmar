@@ -80,6 +80,10 @@ Every release has one archive per platform plus `SHA256SUMS`:
 | macOS Intel | `wenmar-x86_64-apple-darwin.tar.gz` |
 | Windows x86_64 | `wenmar-x86_64-pc-windows-gnu.tar.gz` |
 
+The macOS client builds run on macOS 10.12 (Intel) and macOS 11 (Apple silicon) and later.
+The desktop app ([install-desktop.sh](install-desktop.sh)) is Apple silicon only and needs
+macOS 12 or later.
+
 Each archive holds a single `wenmar` (or `wenmar.exe`) at its root. To verify by hand:
 
 ```sh
