@@ -1,17 +1,22 @@
 {
-  "version": "0.4.13",
-  "pub_date": "2026-12-10T05:50:00Z",
-  "notes": "Wenmar Pro 0.4.13",
+  "version": "0.4.14",
+  "pub_date": "2026-12-11T03:11:42Z",
+  "notes": "Wenmar Pro 0.4.14",
   "platforms": {
     "macos-aarch64": {
       "format": "app",
-      "url": "https://github.com/wenmar-pro/wenmar/releases/download/desktop-v0.4.13/wenmar-desktop-aarch64-apple-darwin.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIGNhcmdvLXBhY2thZ2VyIHNlY3JldCBrZXkKUlVSMVpEYmc5c3lBUVBiRjJCVDNKak5XV21tLzRZU0Rlb25YZ1hrb0U1MUNaWGJENmU3dGRiM1UvN09vRllrT2lGKzk3ajZLOXZyaTUyaSszcTQyOFNYcjhQc0dFMkY1NGdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODgxNTMyCWZpbGU6V2VubWFyIFByby5hcHAudGFyLmd6CmEwN3kyaXQ2bnZuMS9sRXQ4Z0prMWVTRFRMYWFwajNObTdQNGtpOXNGMkZ4TjFOdnVSMk56QnZEYVpaK0VWOVFzRXFqYzFkV2owUk04c1J6OTdxSkFnPT0K"
+      "url": "https://github.com/wenmar-pro/wenmar/releases/download/desktop-v0.4.14/wenmar-desktop-aarch64-apple-darwin.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIGNhcmdvLXBhY2thZ2VyIHNlY3JldCBrZXkKUlVSMVpEYmc5c3lBUU1jTmw5T1BlaUt1eUpnWlpGbTdWTHJwQ0MwKzErZHpibTBkWFJta3hXODF5bGdxRk1EalNHWXlUd3FRWnNZMnM1QjVKU2dFVExJbUZvTkhObHlFSGdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTU4NTc5CWZpbGU6V2VubWFyIFByby5hcHAudGFyLmd6ClBmNHpCQm1QOFJrZ0JzSzluWC9oNExzL0JMTCtDRlArc2RSY1Z2dk94SXJRNFlMWXB4Q3ZIdFZTa21TYXBPZTNaVldzVTArYXJaUVIwQ2d4dmtJMEJRPT0K"
     },
     "linux-x86_64": {
       "format": "appimage",
-      "url": "https://github.com/wenmar-pro/wenmar/releases/download/desktop-v0.4.13/wenmar-desktop-x86_64-linux.AppImage",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIGNhcmdvLXBhY2thZ2VyIHNlY3JldCBrZXkKUlVSMVpEYmc5c3lBUUNlUHB1T1dKYk9rWXhPYWNtRGNERzMvTnpqcnovMlBDNldkeVhEeVdicytkUjVXM2VsM2JaaDl6Q0lnMjBkQytmQ2w0eHlkM29pdklSem5sTzFhSXdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODgxNzk4CWZpbGU6d2VubWFyLWRlc2t0b3BfMC40LjEzX3g4Nl82NC5BcHBJbWFnZQpNVHAxNGt1RVlLNHNKR2dSVUFXNmEvUlZyU3U1RTFXQXJ1N3VIOGRTd3JkSEZkcjFMQjNuN2hQYWZnOTFQa2lpYW9ETlMxU2NVUGY2NG54Nnhxb3JEQT09Cg=="
+      "url": "https://github.com/wenmar-pro/wenmar/releases/download/desktop-v0.4.14/wenmar-desktop-x86_64-linux.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIGNhcmdvLXBhY2thZ2VyIHNlY3JldCBrZXkKUlVSMVpEYmc5c3lBUUVYNXFZZzRwaUtsWnFncGtRNVFVRFBMK1JNNUNYKzM4T1BMaGo1UWEyNWk2emZ0a1NRK3FmVng2eFBualJOM0ZTa1c3d29aZStubTN6YjRLZmcvNmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTU4NzAwCWZpbGU6d2VubWFyLWRlc2t0b3BfMC40LjE0X3g4Nl82NC5BcHBJbWFnZQpWaEdmU1U2RldDR09ZV1ZqcVoycmx1VnhlWnN1SEs3dG9ueFFlRzhhU3hmeVFtZUZMNEp5TUxBWHFIN0ZmeVBxcXpMSWd0QVZNTlk5U2tPYUdONVNBZz09Cg=="
+    },
+    "windows-x86_64": {
+      "format": "nsis",
+      "url": "https://github.com/wenmar-pro/wenmar/releases/download/desktop-v0.4.14/wenmar-desktop-x86_64-windows-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIGNhcmdvLXBhY2thZ2VyIHNlY3JldCBrZXkKUlVSMVpEYmc5c3lBUUQ0bFlyOGMyYThQMENjZ3czYmVjbUN6Z1I2eE5RNW5HQ3c5VjQ3cEpTRSswOHpJQVVRSWJaT0hHK0QreTlFQS9aVk9KU3VUSWJxVHM5V1pBUEo1K1FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTU5NzQyCWZpbGU6d2VubWFyLWRlc2t0b3BfMC40LjE0X3g2NC1zZXR1cC5leGUKMDdoa05keW4veGg5eVZmbHVxWkNaaXQyOEZTYkY4TGdDQUc5TGRmeTRLdXE5Qm9JVHNEc2pBS0dIdGp3VlNWaDVkbFBJK2I2aGkrdmtNV1BabWtwREE9PQo="
     }
   }
 }
