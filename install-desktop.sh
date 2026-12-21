@@ -1,5 +1,5 @@
 #!/bin/sh
-# Install the Wenmar Pro desktop app on a Mac (Apple silicon):
+# Install the Wenmar Pro desktop app on a Mac (Apple silicon or Intel):
 #   curl -fsSL https://app.wenmarpro.com/install-desktop.sh | sh
 # It downloads the app from the newest desktop release, checks it against the release's
 # SHA256SUMS, puts it in /Applications (or ~/Applications when that is not writable) and opens
@@ -17,15 +17,16 @@ DOWNLOAD_URL="${WENMAR_DOWNLOAD_URL:-https://github.com/wenmar-pro/wenmar/releas
 DOWNLOAD_URL="${DOWNLOAD_URL%/}"
 MANIFEST_URL="${WENMAR_DESKTOP_MANIFEST:-https://raw.githubusercontent.com/wenmar-pro/wenmar/main/desktop/latest.json}"
 DEST="${WENMAR_DESKTOP_DEST:-/Applications}"
-ASSET=wenmar-desktop-aarch64-apple-darwin.app.tar.gz
 
 die() { echo "install-desktop: $*" >&2; exit 1; }
 
 [ "$(uname -s)" = Darwin ] \
   || die "this installs the Mac app. Other computers: https://app.wenmarpro.com/apps"
+# The release packages both Mac archs; this Mac takes the one matching its own.
 case "$(uname -m)" in
-  arm64 | aarch64) ;;
-  *) die "Wenmar Pro needs a Mac with Apple silicon (M1 or newer)" ;;
+  arm64 | aarch64) ASSET=wenmar-desktop-aarch64-apple-darwin.app.tar.gz; PLATFORM=macos-aarch64 ;;
+  x86_64) ASSET=wenmar-desktop-x86_64-apple-darwin.app.tar.gz; PLATFORM=macos-x86_64 ;;
+  *) die "Wenmar Pro needs a Mac with Apple silicon (M1 or newer) or an Intel processor" ;;
 esac
 
 if [ -n "${WENMAR_DESKTOP_VERSION:-}" ]; then
@@ -34,8 +35,8 @@ else
   manifest="$(curl -fsSL "$MANIFEST_URL")" || die "could not read $MANIFEST_URL"
   VERSION="$(printf '%s\n' "$manifest" | sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
   [ -n "$VERSION" ] || die "$MANIFEST_URL names no version"
-  printf '%s' "$manifest" | grep -q '"macos-aarch64"' \
-    || die "desktop-v$VERSION has no Mac package yet: try again after the next release"
+  printf '%s' "$manifest" | grep -q "\"$PLATFORM\"" \
+    || die "desktop-v$VERSION has no $PLATFORM package yet: try again after the next release"
 fi
 BASE="$DOWNLOAD_URL/download/desktop-v$VERSION"
 
